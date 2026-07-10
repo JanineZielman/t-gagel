@@ -6,6 +6,7 @@
   color: var(--ontvangen-blue);
   font-size: 24px;
   margin-right: 10px;
+  cursor: url(/pointer.png), pointer;
   mask-image: url('/button.png');
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
@@ -19,6 +20,7 @@
   border: none;
   padding: 7px 20px;
   font-size: 18px;
+  cursor: url(/pointer.png), pointer;
 }
 
 .leeg{
