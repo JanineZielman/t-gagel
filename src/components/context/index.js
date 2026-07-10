@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { getFormattedCartData } from '../../utils/cart';
 export const AppContext = React.createContext([
 	{},
 	() => {}
@@ -18,6 +19,13 @@ export const AppProvider = ( props ) => {
 		if ( process.browser ) {
 			let cartData = localStorage.getItem( 'next-cart' );
 			cartData = null !== cartData ? JSON.parse( cartData ) : '';
+
+			// Herbereken totalen uit cartItems, zodat gecachte carts (met oud
+			// formaat / oude totalen) altijd met de huidige formule kloppen.
+			if ( cartData?.cartItems?.length ) {
+				cartData = getFormattedCartData( cartData.cartItems );
+			}
+
 			setCart( cartData );
 		}
 		

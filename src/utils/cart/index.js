@@ -137,7 +137,7 @@ export const clearCart = async ( setCart, setClearCartProcessing ) => {
  * @param cartData
  * @return {null|{cartTotal: {totalQty: number, totalPrice: number}, cartItems: ({length}|*|*[])}}
  */
-const getFormattedCartData = ( cartData ) => {
+export const getFormattedCartData = ( cartData ) => {
 	if ( ! cartData.length ) {
 		return null;
 	}
@@ -157,18 +157,23 @@ const getFormattedCartData = ( cartData ) => {
 const calculateCartQtyAndPrice = ( cartItems ) => {
 	const qtyAndPrice = {
 		totalQty: 0,
-		totalPrice: 0,
+		totalSubtotal: 0, // excl. BTW
+		totalTax: 0,      // BTW (per product op juist tarief door WooCommerce berekend: 9% of 21%)
+		totalPrice: 0,    // incl. BTW
 	}
-	
+
 	if ( !isArray(cartItems) || !cartItems?.length ) {
 		return qtyAndPrice;
 	}
-	
-	cartItems.forEach( (item, index) => {
+
+	cartItems.forEach( (item) => {
 		qtyAndPrice.totalQty += item?.quantity ?? 0;
-		qtyAndPrice.totalPrice += item?.line_total ?? 0;
+		qtyAndPrice.totalSubtotal += item?.line_subtotal ?? 0;
+		qtyAndPrice.totalTax += item?.line_subtotal_tax ?? 0;
 	} )
-	
+
+	qtyAndPrice.totalPrice = qtyAndPrice.totalSubtotal + qtyAndPrice.totalTax;
+
 	return qtyAndPrice;
 }
 

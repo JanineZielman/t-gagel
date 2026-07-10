@@ -9,7 +9,15 @@ import CallToActionButton from '../Bits/CallToActionButton';
 
 const CartItemsContainer = () => {
 	const [ cart, setCart ] = useContext( AppContext );
-	const { cartItems, totalPrice, totalQty, totalTax } = cart || {};
+	const { cartItems, totalPrice, totalQty } = cart || {};
+	const currency = cartItems?.[0]?.currency ?? '';
+
+	// Bedragen incl. BTW, Nederlandse notatie: € 1.717,99
+	const formatPrice = ( value ) =>
+		`${currency}${( value ?? 0 ).toLocaleString( 'nl-NL', {
+			minimumFractionDigits: 2,
+			maximumFractionDigits: 2,
+		} )}`;
 	const [ isClearCartProcessing, setClearCartProcessing ] = useState( false );
 
 
@@ -72,9 +80,10 @@ const CartItemsContainer = () => {
 					<div className={styles.cartTotal}>
 						<h2>Overzicht</h2>
 						<div className={styles.cartPrice}>
-							<p>Totaal({totalQty})</p>
-							<p>{cartItems?.[0]?.currency ?? ''}{ (totalPrice).toFixed()}</p>
+							<p><strong>Totaal ({totalQty})</strong></p>
+							<p><strong>{formatPrice(totalPrice)}</strong></p>
 						</div>
+						<p className={styles.taxNote}>incl. BTW</p>
 						<CustomLine height={37} strokeColor="#DCFF90" strokeWidth={3} />
 						<div className={styles.cartButtons}>
 							{/* Clear entire cart */}
