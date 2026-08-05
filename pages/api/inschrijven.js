@@ -132,7 +132,7 @@ async function createInschrijving({
     `${process.env.WP_USER}:${process.env.WP_APP_PASSWORD}`,
   ).toString("base64")
 
-  // Create the post first (with title + publish status)
+  // Create the post first (draft status, so submissions are never public)
   const postTitle = `${voornaam} ${achternaam} - ${email}`
   const createRes = await fetch(`${WP_BASE}/wp-json/wp/v2/inschrijving`, {
     method: "POST",
@@ -142,7 +142,7 @@ async function createInschrijving({
     },
     body: JSON.stringify({
       title: postTitle,
-      status: "publish",
+      status: "draft",
     }),
   })
 
