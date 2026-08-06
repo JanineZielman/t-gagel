@@ -22,7 +22,7 @@ import {
  */
 export const getPosts = async (pageNo = 1) => {
   return await axios
-    .get(`${GET_POSTS_ENDPOINT}?page_no=${pageNo}`)
+    .get(`${GET_POSTS_ENDPOINT}?page_no=${pageNo}&status=publish`)
     .then((res) => {
       if (200 === res.data.status) {
         return res
@@ -49,7 +49,7 @@ export const getPosts = async (pageNo = 1) => {
  */
 export const getPost = async (postSlug = "") => {
   return await axios
-    .get(`${GET_POST_ENDPOINT}?slug=${postSlug}&_embed`)
+    .get(`${GET_POST_ENDPOINT}?slug=${postSlug}&_embed&status=publish`)
     .then((res) => {
       if (200 === res.status) {
         return res.data
@@ -65,7 +65,7 @@ export const getPost = async (postSlug = "") => {
 
 export const getRelated = async (postSlug = "") => {
   return await axios
-    .get(`${GET_RELATED_ENDPOINT}?post_slug=${postSlug}&_embed`)
+    .get(`${GET_RELATED_ENDPOINT}?post_slug=${postSlug}&_embed&status=publish`)
     .then((res) => {
       if (200 === res.status) {
         return res.data
@@ -86,7 +86,7 @@ export const getRelated = async (postSlug = "") => {
  */
 export const getPages = async () => {
   return await axios
-    .get(`${GET_PAGES_ENDPOINT}?_embed`)
+    .get(`${GET_PAGES_ENDPOINT}?_embed&status=publish`)
     .then((res) => {
       if (200 === res.status) {
         return res.data
@@ -107,7 +107,7 @@ export const getPages = async () => {
  */
 export const getPage = async (pageSlug = "") => {
   return await axios
-    .get(`${GET_PAGES_ENDPOINT}?slug=${pageSlug}&_embed`)
+    .get(`${GET_PAGES_ENDPOINT}?slug=${pageSlug}&_embed&status=publish`)
     .then((res) => {
       if (200 === res.status) {
         return res.data
@@ -149,7 +149,7 @@ export const getComments = async (postID = "") => {
  */
 export const getChildPages = async (parentID = "") => {
   return await axios
-    .get(`${GET_PAGES_ENDPOINT}?parent=${parentID}&_embed`)
+    .get(`${GET_PAGES_ENDPOINT}?parent=${parentID}&_embed&status=publish`)
     .then((res) => {
       if (200 === res.status) {
         return res.data

@@ -1,11 +1,11 @@
-const WooCommerceRestApi = require( '@woocommerce/woocommerce-rest-api' ).default;
+const WooCommerceRestApi = require('@woocommerce/woocommerce-rest-api').default;
 
-const api = new WooCommerceRestApi( {
+const api = new WooCommerceRestApi({
 	url: process.env.NEXT_PUBLIC_WORDPRESS_SITE_URL,
 	consumerKey: process.env.WC_CONSUMER_KEY,
 	consumerSecret: process.env.WC_CONSUMER_SECRET,
 	version: 'wc/v3',
-} );
+});
 
 /**
  * Get Products.
@@ -15,6 +15,7 @@ const api = new WooCommerceRestApi( {
 export const getProductsData = async (perPage = 50) => {
 	return await api.get('products', {
 		per_page: perPage || 50,
+		status: 'publish',
 		orderby: 'date',     // Sort by date
 		order: 'asc',       // Oldest first
 	});
@@ -22,7 +23,7 @@ export const getProductsData = async (perPage = 50) => {
 
 
 
-export const getProductsCategories = async ( perPage = 50 ) => {
+export const getProductsCategories = async (perPage = 50) => {
 	return await api.get(
 		'products/categories',
 		{
@@ -36,11 +37,12 @@ export const getProductsCategories = async ( perPage = 50 ) => {
  *
  * @return {Promise<void>}
  */
-export const getProductBySlug = async ( productSlug = '' ) => {
+export const getProductBySlug = async (productSlug = '') => {
 	return await api.get(
 		'products',
 		{
 			slug: productSlug,
+			status: 'publish',
 		},
 	);
 };
@@ -50,6 +52,7 @@ export const getProductWithVariations = async (productSlug = '') => {
 		// Fetch the product by slug
 		const productResponse = await api.get('products', {
 			slug: productSlug,
+			status: 'publish',
 		});
 
 		if (!productResponse || productResponse.data.length === 0) {
