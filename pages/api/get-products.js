@@ -17,29 +17,30 @@ const api = new WooCommerceRestApi({
  * @return {Promise<void>}
  */
 export default async function handler(req, res) {
-	
+
 	const responseData = {
 		success: false,
 		products: []
 	}
-	
+
 	const { perPage } = req?.query ?? {};
-	
+
 	try {
 		const { data } = await api.get(
 			'products',
 			{
-				per_page: perPage || 50
+				per_page: perPage || 50,
+				status: 'publish'
 			}
 		);
-		
+
 		responseData.success = true;
 		responseData.products = data;
-		
-		res.json( responseData );
-		
-	} catch ( error ) {
+
+		res.json(responseData);
+
+	} catch (error) {
 		responseData.error = error.message;
-		res.status( 500 ).json( responseData  );
+		res.status(500).json(responseData);
 	}
 }
