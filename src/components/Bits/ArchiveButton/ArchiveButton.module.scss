@@ -22,6 +22,12 @@
   text-transform: lowercase;
   line-height: 1;
   animation: organic 5s ease-in-out infinite;
+  // iOS Safari kapt fixed elementen af op de layout-viewport terwijl de pagina
+  // onder de zwevende adresbalk doorloopt → negatieve bottom geeft rechte snede.
+  @media (max-width: 768px) {
+    bottom: 0;
+  }
+
   // Alleen op apparaten met echte hover; op touch blijft :hover anders "hangen"
   @media (hover: hover) {
     &:hover {
