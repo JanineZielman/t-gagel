@@ -22,9 +22,9 @@ const Post = ( { headerFooter, postData, categories } ) => {
 		<Layout headerFooter={ headerFooter || {} } seo={ postData?.yoast_head_json ?? {} }>
 			<HomeButton />
 			<div className={`post ${categories[0].slug}`}>
-				<div className="post-wrapper">
+				<div className="post-wrapper news-post">
 					<h1 dangerouslySetInnerHTML={{ __html: sanitize( postData?.title?.rendered ?? '' ) }} />
-					<h2>{new Date(postData?.date).toLocaleDateString("nl-nl")}</h2>
+					{/* <h2>{new Date(postData?.date).toLocaleDateString("nl-nl")}</h2> */}
 					<div className="content" dangerouslySetInnerHTML={{ __html: postData?.content?.rendered }}></div>
 				</div>
 				<br/>
