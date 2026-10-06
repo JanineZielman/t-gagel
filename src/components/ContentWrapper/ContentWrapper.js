@@ -57,6 +57,10 @@ export default function ContentWrapper({ content, children, className }) {
     if (content) {
       // Parse the content to replace shortcodes with React components
       setParsedContent(parseShortcodes(content))
+    } else {
+      // Reset bij lege content, anders blijft bij client-side navigatie
+      // de tekst van de vorige pagina staan (bv. Q&A heeft alleen sections)
+      setParsedContent(null)
     }
   }, [content])
 
