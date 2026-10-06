@@ -16,7 +16,7 @@ export default function NewsItem({ post }) {
         <div className={styles.title}  dangerouslySetInnerHTML={{ __html: post.title }}/>
       </div>
 
-      <div className={styles.date}>{post.date}</div>
+      {/* <div className={styles.date}>{post.date}</div> */}
 
       <div className={styles.text} dangerouslySetInnerHTML={{ __html: post.excerpt }}/>
 
