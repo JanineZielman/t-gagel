@@ -57,7 +57,7 @@ export async function getStaticProps( { params } ) {
 		props: {
 			headerFooter: headerFooterData?.data ?? {},
 			product: product.length ? product[ 0 ] : {},
-			variations: variations ? variations : {},
+			variations: Array.isArray( variations ) ? variations : [],
 		},
 		revalidate: 1,
 	};
