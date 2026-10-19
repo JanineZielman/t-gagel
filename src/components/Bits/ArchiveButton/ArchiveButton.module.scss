@@ -22,10 +22,14 @@
   text-transform: lowercase;
   line-height: 1;
   animation: organic 5s ease-in-out infinite;
-  // iOS Safari kapt fixed elementen af op de layout-viewport terwijl de pagina
-  // onder de zwevende adresbalk doorloopt → negatieve bottom geeft rechte snede.
+  // Mobiel: hele cirkel, vrij van de randen. iOS Safari (26) laat de pagina
+  // onder de zwevende adresbalk doorlopen, dus half-in-de-hoek werkt daar niet.
   @media (max-width: 768px) {
-    bottom: 0;
+    width: 104px;
+    height: 104px;
+    font-size: 17px;
+    left: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
 
   // Alleen op apparaten met echte hover; op touch blijft :hover anders "hangen"
