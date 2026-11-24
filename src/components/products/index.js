@@ -6,7 +6,10 @@ import CallToActionButton from '../Bits/CallToActionButton';
 
 const Products = ({ products, categories }) => {
 	const router = useRouter();
-	const selectedCategory = router.query.category ?? null;
+	const requestedCategory = router.query.category;
+	const selectedCategory = categories.some(cat => cat.slug === requestedCategory)
+		? requestedCategory
+		: null;
 
 	if (isEmpty(products) || !isArray(products)) {
 		return null;
