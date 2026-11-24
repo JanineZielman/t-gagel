@@ -8,12 +8,17 @@ import { HEADER_FOOTER_ENDPOINT } from '../../src/utils/constants/endpoints';
  * External Dependencies.
  */
 import axios from 'axios';
+import { useRouter } from 'next/router';
 import { getProductsData, getProductsCategories } from '../../src/utils/products';
 import Layout from '../../src/components/layout';
 import HomeButton from '../../src/components/Bits/HomeButton';
 import CallToActionButton from '../../src/components/Bits/CallToActionButton';
 
 export default function Home({ headerFooter, products, categories }) {
+	const router = useRouter();
+	const activeCategory = categories.find(cat => cat.slug === router.query.category);
+	const title = (activeCategory?.name ?? 'shop').toLowerCase();
+
 	const seo = {
 		title: `'t Gagel - Shop`,
 		og_image: [],
@@ -29,7 +34,7 @@ export default function Home({ headerFooter, products, categories }) {
 			<Layout headerFooter={ headerFooter || {} } seo={ seo }>
 				<HomeButton />
 				<div className='flex'>
-					<h1>Shop</h1>
+					<h1>{title}</h1>
 					<CallToActionButton
 						link="/shop/cart"
 					>
