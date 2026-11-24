@@ -34,7 +34,7 @@ const Products = ({ products, categories }) => {
 					onClick={() => handleFilterClick(null)}
 					isActive={!selectedCategory}
 				>
-					All
+					Alles
 				</CallToActionButton>
 
 				{categories.map((item, i) => (
@@ -54,7 +54,7 @@ const Products = ({ products, categories }) => {
 						<Product key={product?.id} product={product} styles={styles} />
 					))
 				) : (
-					<p>No products found in this category.</p>
+					<p>Er zijn op dit moment geen producten in deze categorie.</p>
 				)}
 			</div>
 		</>
