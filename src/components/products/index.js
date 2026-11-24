@@ -1,33 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
 import { isArray, isEmpty } from 'lodash';
 import Product from './product';
 import styles from "./products.module.scss";
 import CallToActionButton from '../Bits/CallToActionButton';
 
 const Products = ({ products, categories }) => {
-	const [selectedCategory, setSelectedCategory] = useState(null);
-
-	// On mount, read category slug from URL
-	useEffect(() => {
-		if (typeof window !== 'undefined') {
-			const params = new URLSearchParams(window.location.search);
-			const categoryFromURL = params.get('category');
-			setSelectedCategory(categoryFromURL);
-		}
-	}, []);
-
-	// Update the URL when selectedCategory changes
-	useEffect(() => {
-		if (typeof window !== 'undefined') {
-			const url = new URL(window.location);
-			if (selectedCategory) {
-				url.searchParams.set('category', selectedCategory);
-			} else {
-				url.searchParams.delete('category');
-			}
-			window.history.replaceState({}, '', url);
-		}
-	}, [selectedCategory]);
+	const router = useRouter();
+	const selectedCategory = router.query.category ?? null;
 
 	if (isEmpty(products) || !isArray(products)) {
 		return null;
@@ -40,7 +19,11 @@ const Products = ({ products, categories }) => {
 		: products;
 
 	const handleFilterClick = (slug) => {
-		setSelectedCategory(slug);
+		router.replace(
+			{ pathname: router.pathname, query: slug ? { category: slug } : {} },
+			undefined,
+			{ shallow: true, scroll: false }
+		);
 	};
 
 	return (

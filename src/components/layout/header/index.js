@@ -5,6 +5,10 @@ import { AppContext } from "../../context"
 import styles from "./Header.module.scss"
 import { useRouter } from "next/router"
 
+// Custom links in WP are entered as relative URLs (e.g. /shop?category=cursussen) and must keep their query string.
+const menuHref = (item) =>
+  item.url?.startsWith("/") ? item.url : `/${item.pageSlug}`
+
 const Header = ({ header }) => {
   const router = useRouter()
   const [cart, setCart] = useContext(AppContext)
@@ -70,7 +74,7 @@ const Header = ({ header }) => {
               >
                 <a
                   className={styles.icon}
-                  href={`/${item.pageSlug}`}
+                  href={menuHref(item)}
                   onClick={(e) => handleMenuItemClick(item, e)}
                 >
                   <>
@@ -94,13 +98,13 @@ const Header = ({ header }) => {
                     <div className={styles.child} key={j}>
                       {item.pageID === 1501 ? (
                         <a
-                          href={`/${child.pageSlug}`}
+                          href={menuHref(child)}
                           className={styles.label}
                           onClick={handleSubmenuItemClick}
                           dangerouslySetInnerHTML={{ __html: child.title }}
                         ></a>
                       ) : (
-                        <Link href={`/${child.pageSlug}`}>
+                        <Link href={menuHref(child)}>
                           <div
                             className={styles.label}
                             onClick={handleSubmenuItemClick}
