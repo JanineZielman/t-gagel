@@ -1,4 +1,5 @@
 const WooCommerceRestApi = require('@woocommerce/woocommerce-rest-api').default;
+import axios from 'axios';
 
 const api = new WooCommerceRestApi({
 	url: process.env.NEXT_PUBLIC_WORDPRESS_SITE_URL,
@@ -29,6 +30,25 @@ export const getProductsCategories = async (perPage = 50) => {
 		{
 			per_page: perPage || 50,
 		},
+	);
+};
+
+/**
+ * Map of product category slug → site path of its info page (ACF field `uitlegpagina` on product_cat).
+ */
+export const getCategoryInfoPages = async () => {
+	const { data } = await axios.get(
+		`${process.env.NEXT_PUBLIC_WORDPRESS_SITE_URL}/wp-json/wp/v2/product_cat`,
+		{ params: { per_page: 50, _fields: 'slug,acf' } }
+	);
+
+	return Object.fromEntries(
+		data
+			.filter(cat => cat.acf?.uitlegpagina)
+			.map(cat => {
+				const lastSegment = new URL(cat.acf.uitlegpagina).pathname.split('/').filter(Boolean).pop();
+				return [cat.slug, `/${lastSegment}`];
+			})
 	);
 };
 

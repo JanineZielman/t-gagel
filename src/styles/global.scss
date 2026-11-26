@@ -298,6 +298,14 @@ img {
 }
 
 .bestellen {
+  .shop-intro {
+    max-width: calc(100% - 150px);
+    margin: 0 0 20px;
+    text-align: center;
+    a {
+      text-decoration: underline;
+    }
+  }
   .filter {
     display: flex;
     justify-content: center;
@@ -610,6 +618,9 @@ main {
   }
   .bestellen {
     padding-top: 60px;
+    .shop-intro {
+      max-width: 100%;
+    }
     .filter {
       padding-right: 0;
       #button {
