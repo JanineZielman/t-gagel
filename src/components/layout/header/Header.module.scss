@@ -9,7 +9,7 @@
   background-color: var(--light-green);
   color: var(--green);
   z-index: 9;
-  transition: all 0.4s ease;
+  transition: margin-right 0.4s ease, width 0.4s ease;
   a {
     text-decoration: none;
     text-transform: lowercase;
@@ -25,8 +25,13 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding-bottom: 80px;
+    padding-bottom: 40px;
+    overflow-x: hidden;
     overflow-y: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
   .menuItem {
     @media (min-width: $breakpoint-small) {
@@ -77,9 +82,10 @@
     }
     .label {
       border: none;
-      font-size: 14px;
-      margin-top: 5px;
-      margin-bottom: 5px;
+      font-size: 13px;
+      margin-top: 3px;
+      margin-bottom: 3px;
+      overflow-wrap: anywhere;
     }
   }
   .arrow {
@@ -136,6 +142,7 @@
     }
     .menuItems {
       margin-top: -40px;
+      padding-bottom: 80px;
       position: relative;
       transition: all 0.5s ease-in-out;
       &.showSubmenu {
