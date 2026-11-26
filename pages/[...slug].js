@@ -13,6 +13,7 @@ import {
 } from "../src/utils/slug"
 import { getPathNameFromUrl } from "../src/utils/miscellaneous"
 import { getPage, getPages, getChildPages } from "../src/utils/blog"
+import { getCategoryInfoPages } from "../src/utils/products"
 import ensureBrevoList from "../src/utils/ensureBrevoList"
 import axios from "axios"
 import { HEADER_FOOTER_ENDPOINT } from "../src/utils/constants/endpoints"
@@ -27,9 +28,13 @@ import PageGrid from "../src/components/PageGrid"
 import AccommodationGrid from "../src/components/AccommodationGrid"
 import Facilities from "../src/components/Facilities"
 
-const Page = ({ headerFooter, pageData, childPages, form }) => {
+const Page = ({ headerFooter, pageData, childPages, form, shopCategory }) => {
   const router = useRouter()
   const isMainOvernachtenPage = pageData?.id === 1501
+  const buttonLink = shopCategory
+    ? `/shop?category=${shopCategory}`
+    : pageData?.acf?.link
+  const buttonLabel = pageData?.acf?.label || (shopCategory && "naar de shop")
 
   // If the page is not yet generated, this will be displayed
   // initially until getStaticProps() finishes running
@@ -50,10 +55,8 @@ const Page = ({ headerFooter, pageData, childPages, form }) => {
             showAccommodationIcon={pageData?.parent === 1501}
             accommodationIconUrl={pageData?.acf?.accommodation_icon?.url}
           />
-          {pageData.acf.label && (
-            <CallToActionButton link={pageData.acf.link}>
-              {pageData.acf.label}
-            </CallToActionButton>
+          {buttonLabel && (
+            <CallToActionButton link={buttonLink}>{buttonLabel}</CallToActionButton>
           )}
         </div>
 
@@ -131,6 +134,10 @@ export async function getStaticProps({ params }) {
   }
 
   const page = pageData?.[0] ?? {}
+  const infoPages = await getCategoryInfoPages()
+  const shopCategory =
+    Object.keys(infoPages).find((slug) => infoPages[slug] === `/${page.slug}`) ??
+    null
   const formId = page.acf?.inschrijfformulier
   let form = null
 
@@ -155,6 +162,7 @@ export async function getStaticProps({ params }) {
       pageData: page,
       childPages: childPages ?? [],
       form,
+      shopCategory,
     },
     /**
      * Revalidate means that if a new request comes to server, then every 1 sec it will check
