@@ -45,7 +45,7 @@ const ImageSlider = ({ images }) => {
                   objectFit="cover"
                 />
               }
-              {image.text &&
+              {image.text && !image.image &&
                 <div className={styles.textWrap} dangerouslySetInnerHTML={{ __html: image.text }}></div>
               }
             </div>

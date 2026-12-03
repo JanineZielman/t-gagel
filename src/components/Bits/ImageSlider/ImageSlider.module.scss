@@ -14,8 +14,10 @@
 .slide {
   img, span{
     width: auto!important;
+    min-width: 0; 
     height: 65vh!important;
     padding: 0 10px;
+    object-fit: cover;
   }
   .textWrap{
     position: relative;
